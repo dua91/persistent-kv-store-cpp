@@ -1,0 +1,22 @@
+name: C++ CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make
+      - name: Test
+        run: make test
+      - name: Check formatting
+        run: |
+          if command -v clang-format >/dev/null 2>&1; then
+            clang-format --dry-run --Werror main.cpp
+          else
+            echo "clang-format not installed; formatting check skipped"
+          fi
